@@ -1,4 +1,4 @@
-# Streamlit configuration for Doc Explainer BM (task T3).
+# Streamlit configuration for Doc Explainer BM (tasks T3 and T5).
 # Colours are the fixed design palette; system fonts only (no web fonts).
 
 [theme]
@@ -13,3 +13,6 @@ maxUploadSize = 10
 
 [browser]
 gatherUsageStats = false
+
+[client]
+toolbarMode = "viewer"

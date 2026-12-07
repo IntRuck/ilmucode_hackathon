@@ -1,4 +1,4 @@
-"""Streamlit interface for Doc Explainer BM (task T3).
+"""Streamlit interface for Doc Explainer BM (tasks T3 and T5).
 
 Every user-visible string lives in the UI dictionary below so both languages
 stay in one place. The app calls only the functions fixed in
@@ -170,7 +170,7 @@ _STYLE_SHEET = (Path(__file__).resolve().parent / "assets" / "style.css").read_t
     encoding="utf-8"
 )
 
-# The A+ toggle raises body text to 22 px.
+# The A+ toggle raises body text to 22 px; card labels scale up in step.
 _BIG_TEXT_CSS = """
 <style>
 [data-testid="stMarkdownContainer"] p,
@@ -179,8 +179,20 @@ _BIG_TEXT_CSS = """
   line-height: 1.6 !important;
 }
 .hint, .doc-info, .demo-banner, .warn-banner, .sample-intro,
-.mode-desc, .disclaimer, .semak-footer, .semak-label, .tanya-q {
+.disclaimer, .semak-footer, .semak-label, .tanya-q {
   font-size: 1.15rem !important;
+}
+.st-key-mode_grid button p,
+.st-key-sample_grid button p {
+  font-size: 1.15rem !important;
+}
+.st-key-mode_grid button p::first-line,
+.st-key-mode_grid button strong {
+  font-size: 1.5rem !important;
+}
+.st-key-sample_grid button p::first-line,
+.st-key-sample_grid button strong {
+  font-size: 1.3rem !important;
 }
 </style>
 """
@@ -269,10 +281,35 @@ def _show_loaded_doc(u: dict) -> None:
         st.text(doc.text)
 
 
-def _render_document_step(u: dict) -> None:
+# --- Step headings --------------------------------------------------------
+
+
+def _step_header(text: str, number: int, current: bool) -> None:
+    """Step heading: a 32 px number circle (saffron for the current step,
+    teal tint otherwise) next to the bold step title."""
+    circle = "step-circle step-circle-current" if current else "step-circle"
     st.markdown(
-        f'<p class="step-title">{html.escape(u["step2"])}</p>', unsafe_allow_html=True
+        f'<div class="step-header">'
+        f'<span class="{circle}">{number}</span>'
+        f'<p class="step-title">{html.escape(text)}</p>'
+        f'</div>',
+        unsafe_allow_html=True,
     )
+
+
+def _current_step() -> int:
+    """The first step not yet completed (0 once all three are done)."""
+    if not st.session_state.get("consent"):
+        return 1
+    if st.session_state.get("doc") is None:
+        return 2
+    if not st.session_state.get("answers"):
+        return 3
+    return 0
+
+
+def _render_document_step(u: dict, current: int) -> None:
+    _step_header(u["step2"], 2, current == 2)
     tab_upload, tab_camera, tab_paste, tab_samples = st.tabs(
         [u["tab_upload"], u["tab_camera"], u["tab_paste"], u["tab_samples"]]
     )
@@ -304,12 +341,14 @@ def _render_document_step(u: dict) -> None:
             f'<p class="sample-intro">{html.escape(u["sample_intro"])}</p>',
             unsafe_allow_html=True,
         )
-        for index, sample in enumerate(demo.SAMPLES):
-            label = sample.title + (
-                f" — {sample.user_group}" if sample.user_group else ""
-            )
-            if st.button(label, key=f"sample_{index}", width="stretch"):
-                _load_from_text(sample.text, "sample", u)
+        # Two-column card grid: bold title, user group on a second line.
+        with st.container(key="sample_grid"):
+            for index, sample in enumerate(demo.SAMPLES):
+                label = f"**{sample.title}**"
+                if sample.user_group:
+                    label += f"  \n{sample.user_group}"
+                if st.button(label, key=f"sample_{index}", width="stretch"):
+                    _load_from_text(sample.text, "sample", u)
 
     _show_loaded_doc(u)
 
@@ -437,31 +476,38 @@ def _render_tanya(u: dict, lang: str) -> None:
                 del history[:-TANYA_HISTORY_TURNS]
 
 
-def _render_modes_step(u: dict, lang: str) -> None:
-    st.markdown(
-        f'<p class="step-title">{html.escape(u["step3"])}</p>', unsafe_allow_html=True
-    )
+def _select_mode(mode: str) -> None:
+    """on_click callback: set the mode before the rerun redraws the grid."""
+    st.session_state["mode"] = mode
+
+
+def _render_modes_step(u: dict, lang: str, current: int) -> None:
+    _step_header(u["step3"], 3, current == 3)
     doc = st.session_state.get("doc")
     if doc is None:
         st.markdown(
             f'<div class="hint">📄 {html.escape(u["doc_hint"])}</div>',
             unsafe_allow_html=True,
         )
-    grid = st.columns(2)
-    for position, mode in enumerate(MODES):
-        with grid[position % 2]:
-            label = f"{MODE_LABELS[lang][mode]} {MODE_ICONS[mode]}"
-            if st.button(
+    # One card per mode: icon, bold label and description inside the button
+    # label; the selected mode is the only primary (saffron) card. on_click
+    # runs before this rerun draws the cards, so the clicked one is saffron
+    # immediately; setting the mode in an if-body would lag one run behind.
+    selected = st.session_state.get("mode")
+    with st.container(key="mode_grid"):
+        for mode in MODES:
+            label = (
+                f"{MODE_ICONS[mode]} **{MODE_LABELS[lang][mode]}**  \n"
+                f"{u['mode_desc'][mode]}"
+            )
+            st.button(
                 label,
                 key=f"mode_{mode}",
-                type="primary",
+                type="primary" if mode == selected else "secondary",
                 disabled=doc is None,
                 width="stretch",
-            ):
-                st.session_state["mode"] = mode
-            st.markdown(
-                f'<div class="mode-desc">{html.escape(u["mode_desc"][mode])}</div>',
-                unsafe_allow_html=True,
+                on_click=_select_mode,
+                args=(mode,),
             )
     if doc is None:
         return
@@ -488,14 +534,6 @@ if st.session_state.pop("_reset_requested", False):
 lang = "en" if st.session_state.get("lang_en") else "bm"
 u = UI[lang]
 
-top = st.columns([2.2, 1.1, 0.7])
-with top[1]:
-    st.toggle(u["english"], key="lang_en")
-with top[2]:
-    st.toggle(u["big_text"], key="big_text")
-if st.session_state.get("big_text"):
-    st.markdown(_BIG_TEXT_CSS, unsafe_allow_html=True)
-
 st.markdown(
     f'<div class="app-header">'
     f'<p class="app-name">📄 {html.escape(APP_NAME)}</p>'
@@ -504,16 +542,28 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
+# English and A+ toggles: one row, right-aligned, directly under the header.
+# The horizontal container keeps each toggle at its natural width, so the
+# row stays on one line even at 390 px.
+with st.container(
+    key="header_tools", horizontal=True, horizontal_alignment="right"
+):
+    st.toggle(u["english"], key="lang_en")
+    st.toggle(u["big_text"], key="big_text")
+
+if st.session_state.get("big_text"):
+    st.markdown(_BIG_TEXT_CSS, unsafe_allow_html=True)
+
 if get_settings().demo:
     st.markdown(
         f'<div class="demo-banner">ℹ️ {html.escape(u["demo_banner"])}</div>',
         unsafe_allow_html=True,
     )
 
-st.markdown(
-    f'<p class="step-title">{html.escape(u["step1"])}</p>', unsafe_allow_html=True
-)
-consent = st.checkbox(u["consent"], key="consent")
+current = _current_step()
+_step_header(u["step1"], 1, current == 1)
+with st.container(key="consent_card"):
+    consent = st.checkbox(u["consent"], key="consent")
 
 if not consent:
     st.markdown(
@@ -521,13 +571,14 @@ if not consent:
         unsafe_allow_html=True,
     )
 else:
-    _render_document_step(u)
-    _render_modes_step(u, lang)
+    _render_document_step(u, current)
+    _render_modes_step(u, lang, current)
 
 st.markdown(
     f'<div class="app-footer">{html.escape(u["footer"])}</div>',
     unsafe_allow_html=True,
 )
-if st.button(f"🔄 {u['reset']}", key="reset"):
-    st.session_state["_reset_requested"] = True
-    st.rerun()
+with st.container(key="footer_reset"):
+    if st.button(f"🔄 {u['reset']}", key="reset", width="content"):
+        st.session_state["_reset_requested"] = True
+        st.rerun()

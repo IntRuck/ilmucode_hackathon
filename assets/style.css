@@ -1,4 +1,4 @@
-/* Doc Explainer BM — calm, large and simple (task T3).
+/* Doc Explainer BM — calm, large and simple (tasks T3 + T5).
    Fixed palette: teal #0B6E6E (hover #084F4F), sand #FBF6EC, white cards,
    ink #1B2A2F, muted #4A5A60, borders #D9CFBD, saffron #F2B33D only as a
    fill or accent behind dark text, never as a text colour. */
@@ -41,13 +41,27 @@
   border-radius: 5px;
 }
 
-/* --- Header (teal) --- */
+/* --- Page top: Streamlit's fixed top bar (about 3.75rem tall) covers the
+   top of the teal header. Shrink it, make it transparent and click-through,
+   and pad the main block past it so the header's rounded top corners show. --- */
+
+[data-testid="stHeader"] {
+  background: transparent;
+  height: 2.5rem;
+  pointer-events: none;
+}
+
+.block-container {
+  padding-top: 3rem !important;
+}
+
+/* --- Header (teal) with the toggles right under it --- */
 
 .app-header {
   background-color: #0B6E6E;
   border-radius: 14px;
   padding: 1.1rem 1.4rem;
-  margin: 0 0 0.9rem;
+  margin: 0 0 0.4rem;
 }
 
 .app-header .app-name {
@@ -65,14 +79,52 @@
   color: #FFFFFF;
 }
 
-/* --- Steps, hints and notices --- */
+/* English / A+ toggles: one compact row, right-aligned. */
+.st-key-header_tools {
+  margin-top: 0.3rem;
+}
 
-.step-title {
-  font-size: 1.28rem;
+.st-key-header_tools [data-testid="stToggle"] {
+  margin: 0;
+}
+
+/* --- Step headings: a 32 px number circle plus the title --- */
+
+.step-header {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 1.5rem 0 0.5rem;
+}
+
+.step-header .step-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  border-radius: 999px;
+  background-color: #E3F1EF;
+  color: #0B6E6E;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+/* The current (not yet completed) step: saffron fill, ink number. */
+.step-header .step-circle-current {
+  background-color: #F2B33D;
+  color: #1B2A2F;
+}
+
+.step-header .step-title {
+  margin: 0;
+  font-size: 1.2rem;
   font-weight: 700;
   color: #0B6E6E;
-  margin: 1.5rem 0 0.45rem;
 }
+
+/* --- Hints and notices --- */
 
 .hint,
 .doc-info,
@@ -117,15 +169,25 @@
   margin: 0.2rem 0 0.6rem;
 }
 
-.mode-desc {
-  color: #4A5A60;
-  font-size: 0.95rem;
-  line-height: 1.45;
-  text-align: center;
-  margin: 0.35rem 0 0.9rem;
+/* --- Consent card: white; teal border once ticked --- */
+
+.st-key-consent_card {
+  background-color: #FFFFFF;
+  border: 1px solid #D9CFBD;
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: 0 1px 3px rgba(27, 42, 47, 0.08);
+  margin: 0.3rem 0 0.8rem;
+}
+
+.st-key-consent_card:has(input[type="checkbox"]:checked) {
+  border: 2px solid #0B6E6E;
 }
 
 /* --- Buttons: at least 52 px tall; primary = teal --- */
+/* Button labels are Markdown rendered inside a child <p>; the colour must
+   be set on that child too, or it keeps the theme ink colour on the teal
+   background (about 2:1 contrast). */
 
 .stButton > button,
 [data-testid="stBaseButton"] {
@@ -141,6 +203,11 @@
   font-weight: 700;
   font-size: 1.15rem;
   min-height: 58px;
+}
+
+.stButton > button[kind="primary"] p,
+[data-testid="stBaseButton-primary"] p {
+  color: inherit;
 }
 
 .stButton > button[kind="primary"]:hover,
@@ -159,6 +226,11 @@
   font-size: 1.05rem;
 }
 
+.stButton > button[kind="secondary"] p,
+[data-testid="stBaseButton-secondary"] p {
+  color: inherit;
+}
+
 .stButton > button[kind="secondary"]:hover,
 [data-testid="stBaseButton-secondary"]:hover {
   background-color: #E3F1EF;
@@ -166,15 +238,177 @@
   color: #0B6E6E;
 }
 
-/* --- Answer cards: white with a soft border --- */
+/* --- Mode cards: 2x2 card grid, scoped to st.container(key="mode_grid") --- */
+
+.st-key-mode_grid,
+.st-key-mode_grid > [data-testid="stVerticalBlock"] {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 14px !important;
+}
+
+.st-key-mode_grid {
+  margin: 0.35rem 0 1.1rem;
+}
+
+/* Resting card: white, 6 px teal left edge, soft shadow. */
+.st-key-mode_grid button[kind="secondary"],
+.st-key-mode_grid [data-testid="stBaseButton-secondary"] {
+  background-color: #FFFFFF;
+  border: 1px solid #D9CFBD;
+  border-left: 6px solid #0B6E6E;
+  border-radius: 16px;
+  min-height: 96px;
+  box-shadow: 0 1px 3px rgba(27, 42, 47, 0.08);
+  color: #1B2A2F;
+  font-weight: 400;
+  padding: 14px 18px;
+  text-align: left;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+/* Hover: teal border all round and a teal-tint background. */
+.st-key-mode_grid button[kind="secondary"]:hover,
+.st-key-mode_grid [data-testid="stBaseButton-secondary"]:hover {
+  background-color: #E3F1EF;
+  border-color: #0B6E6E;
+  border-left: 6px solid #0B6E6E;
+  color: #1B2A2F;
+}
+
+/* Selected card: saffron fill, ink text. */
+.st-key-mode_grid button[kind="primary"],
+.st-key-mode_grid [data-testid="stBaseButton-primary"] {
+  background-color: #F2B33D;
+  border: 1px solid #B7791F;
+  border-left: 6px solid #B7791F;
+  border-radius: 16px;
+  min-height: 96px;
+  box-shadow: 0 1px 3px rgba(27, 42, 47, 0.08);
+  color: #1B2A2F;
+  font-weight: 400;
+  padding: 14px 18px;
+  text-align: left;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+/* The selected card keeps its saffron fill on hover. */
+.st-key-mode_grid button[kind="primary"]:hover,
+.st-key-mode_grid [data-testid="stBaseButton-primary"]:hover {
+  background-color: #F2B33D;
+  border-color: #B7791F;
+  border-left: 6px solid #B7791F;
+  color: #1B2A2F;
+}
+
+/* Card label: icon + bold title on the first line, description below. */
+.st-key-mode_grid button [data-testid="stMarkdownContainer"] {
+  width: 100%;
+}
+
+.st-key-mode_grid button p {
+  color: #4A5A60;
+  font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.45;
+  margin: 0;
+  text-align: left;
+}
+
+.st-key-mode_grid button p::first-line {
+  color: #1B2A2F;
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+
+/* Muted text falls under 4.5:1 on saffron: keep ink there. */
+.st-key-mode_grid button[kind="primary"] p,
+.st-key-mode_grid [data-testid="stBaseButton-primary"] p {
+  color: #1B2A2F;
+}
+
+/* No keyword-highlight chip inside card labels. */
+.st-key-mode_grid button strong {
+  background-color: transparent;
+  color: #1B2A2F;
+  font-size: 1.25rem;
+  padding: 0;
+  border-radius: 0;
+}
+
+/* --- Sample buttons: compact 2-column grid, st.container(key="sample_grid") --- */
+
+.st-key-sample_grid,
+.st-key-sample_grid > [data-testid="stVerticalBlock"] {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 12px !important;
+}
+
+.st-key-sample_grid {
+  margin: 0.25rem 0 0.6rem;
+}
+
+.st-key-sample_grid button[kind="secondary"],
+.st-key-sample_grid [data-testid="stBaseButton-secondary"] {
+  min-height: 56px;
+  border-radius: 12px;
+  padding: 10px 14px;
+  text-align: left;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.st-key-sample_grid button [data-testid="stMarkdownContainer"] {
+  width: 100%;
+}
+
+.st-key-sample_grid button p {
+  color: #4A5A60;
+  font-size: 0.9rem;
+  font-weight: 400;
+  line-height: 1.4;
+  margin: 0;
+  text-align: left;
+}
+
+.st-key-sample_grid button p::first-line {
+  color: #1B2A2F;
+  font-weight: 700;
+  font-size: 1.02rem;
+}
+
+.st-key-sample_grid button strong {
+  background-color: transparent;
+  color: #1B2A2F;
+  font-size: 1.02rem;
+  padding: 0;
+  border-radius: 0;
+}
+
+/* --- Phones: the card grids become one column --- */
+
+@media (max-width: 639px) {
+  .st-key-mode_grid,
+  .st-key-mode_grid > [data-testid="stVerticalBlock"],
+  .st-key-sample_grid,
+  .st-key-sample_grid > [data-testid="stVerticalBlock"] {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* --- Answer cards: white with a soft border and shadow --- */
 
 [data-testid="stVerticalBlockBorderWrapper"],
 div.stVerticalBlockBorderWrapper {
   background-color: #FFFFFF;
   border: 1px solid #D9CFBD;
   border-radius: 14px;
-  padding: 1rem 1.25rem;
+  padding: 20px;
   margin: 0.6rem 0 1rem;
+  box-shadow: 0 1px 3px rgba(27, 42, 47, 0.08);
 }
 
 /* --- Risk badges: symbol + word, never colour alone, no green --- */
@@ -287,4 +521,14 @@ div.stVerticalBlockBorderWrapper {
   color: #4A5A60;
   font-size: 0.9rem;
   margin: 2rem 0 0.5rem;
+}
+
+/* The restart button under the footer: normal width, centred. */
+.st-key-footer_reset {
+  text-align: center;
+}
+
+.st-key-footer_reset .stButton {
+  display: flex;
+  justify-content: center;
 }
