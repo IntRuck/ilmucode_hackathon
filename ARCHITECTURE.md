@@ -59,7 +59,7 @@ English (`lang="en"`, FR7 toggle, off by default): same structure, English label
 
 1. Edit only your own files. Need a change elsewhere? Write it under "Requests" in your final report.
 2. Never log or print document text, questions or answers. Log only status codes and error types.
-3. ILMU is the only AI service. No OpenAI/Gemini/other SDK calls; use `requests` against `ILMU_BASE_URL`.
+3. ILMU is the only AI service. No OpenAI/Gemini/other SDK calls; use `requests` against `get_settings().base_url` (env/secret `DOCBM_BASE_URL`, default `https://api.ilmu.ai/v1`).
 4. Explain, never advise (Legal Profession Act 1976 s.37). Semak never says a document is safe/genuine.
 5. User-facing text in formal, standard Bahasa Melayu (English when `lang="en"`). No slang.
 6. Demo mode (no key) must work for every mode.

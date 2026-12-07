@@ -1,0 +1,15 @@
+# Streamlit configuration for Doc Explainer BM (task T3).
+# Colours are the fixed design palette; system fonts only (no web fonts).
+
+[theme]
+primaryColor = "#0B6E6E"
+backgroundColor = "#FBF6EC"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#1B2A2F"
+font = "sans serif"
+
+[server]
+maxUploadSize = 10
+
+[browser]
+gatherUsageStats = false

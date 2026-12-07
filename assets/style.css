@@ -1,0 +1,290 @@
+/* Doc Explainer BM — calm, large and simple (task T3).
+   Fixed palette: teal #0B6E6E (hover #084F4F), sand #FBF6EC, white cards,
+   ink #1B2A2F, muted #4A5A60, borders #D9CFBD, saffron #F2B33D only as a
+   fill or accent behind dark text, never as a text colour. */
+
+/* --- Page and body text (18 px) --- */
+
+.stApp {
+  background-color: #FBF6EC;
+  color: #1B2A2F;
+}
+
+[data-testid="stMarkdownContainer"] p,
+[data-testid="stMarkdownContainer"] li {
+  font-size: 18px;
+  line-height: 1.65;
+  color: #1B2A2F;
+}
+
+[data-testid="stMarkdownContainer"] h1,
+[data-testid="stMarkdownContainer"] h2,
+[data-testid="stMarkdownContainer"] h3,
+[data-testid="stMarkdownContainer"] h4 {
+  color: #0B6E6E;
+}
+
+[data-testid="stMarkdownContainer"] a {
+  color: #0B6E6E;
+  font-weight: 600;
+}
+
+[data-testid="stMarkdownContainer"] a:hover {
+  color: #084F4F;
+}
+
+/* Keyword highlight: bold words inside answers. */
+[data-testid="stMarkdownContainer"] strong {
+  background-color: #FDEBC8;
+  color: #1B2A2F;
+  padding: 0 0.3rem;
+  border-radius: 5px;
+}
+
+/* --- Header (teal) --- */
+
+.app-header {
+  background-color: #0B6E6E;
+  border-radius: 14px;
+  padding: 1.1rem 1.4rem;
+  margin: 0 0 0.9rem;
+}
+
+.app-header .app-name {
+  margin: 0 0 0.3rem;
+  font-size: 1.55rem;
+  font-weight: 800;
+  line-height: 1.3;
+  color: #FFFFFF;
+}
+
+.app-header .app-tagline {
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 1.5;
+  color: #FFFFFF;
+}
+
+/* --- Steps, hints and notices --- */
+
+.step-title {
+  font-size: 1.28rem;
+  font-weight: 700;
+  color: #0B6E6E;
+  margin: 1.5rem 0 0.45rem;
+}
+
+.hint,
+.doc-info,
+.demo-banner,
+.warn-banner {
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  margin: 0.35rem 0 0.6rem;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.hint {
+  background-color: #FFFFFF;
+  border: 1px dashed #D9CFBD;
+  color: #4A5A60;
+}
+
+.doc-info {
+  background-color: #E3F1EF;
+  border: 1px solid #0B6E6E;
+  color: #1B2A2F;
+}
+
+/* Saffron appears only as a fill/accent behind dark text. */
+.demo-banner {
+  background-color: #FDEBC8;
+  border: 1px solid #B7791F;
+  border-left: 6px solid #F2B33D;
+  color: #1B2A2F;
+}
+
+.warn-banner {
+  background-color: #FDEBC8;
+  border: 1px solid #B7791F;
+  border-left: 6px solid #F2B33D;
+  color: #1B2A2F;
+}
+
+.sample-intro {
+  color: #4A5A60;
+  margin: 0.2rem 0 0.6rem;
+}
+
+.mode-desc {
+  color: #4A5A60;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  text-align: center;
+  margin: 0.35rem 0 0.9rem;
+}
+
+/* --- Buttons: at least 52 px tall; primary = teal --- */
+
+.stButton > button,
+[data-testid="stBaseButton"] {
+  min-height: 52px;
+  border-radius: 12px;
+}
+
+.stButton > button[kind="primary"],
+[data-testid="stBaseButton-primary"] {
+  background-color: #0B6E6E;
+  border: 1px solid #0B6E6E;
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 1.15rem;
+  min-height: 58px;
+}
+
+.stButton > button[kind="primary"]:hover,
+[data-testid="stBaseButton-primary"]:hover {
+  background-color: #084F4F;
+  border-color: #084F4F;
+  color: #FFFFFF;
+}
+
+.stButton > button[kind="secondary"],
+[data-testid="stBaseButton-secondary"] {
+  background-color: #FFFFFF;
+  border: 1px solid #D9CFBD;
+  color: #1B2A2F;
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.stButton > button[kind="secondary"]:hover,
+[data-testid="stBaseButton-secondary"]:hover {
+  background-color: #E3F1EF;
+  border-color: #0B6E6E;
+  color: #0B6E6E;
+}
+
+/* --- Answer cards: white with a soft border --- */
+
+[data-testid="stVerticalBlockBorderWrapper"],
+div.stVerticalBlockBorderWrapper {
+  background-color: #FFFFFF;
+  border: 1px solid #D9CFBD;
+  border-radius: 14px;
+  padding: 1rem 1.25rem;
+  margin: 0.6rem 0 1rem;
+}
+
+/* --- Risk badges: symbol + word, never colour alone, no green --- */
+
+.badge {
+  display: inline-block;
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 0.2rem 0 0.8rem;
+}
+
+.badge-rendah {
+  background-color: #E3F1EF;
+  border: 2px solid #0B6E6E;
+  color: #1B2A2F;
+}
+
+.badge-sederhana {
+  background-color: #FDEBC8;
+  border: 2px solid #B7791F;
+  color: #1B2A2F;
+}
+
+.badge-tinggi {
+  background-color: #B42318;
+  border: 2px solid #B42318;
+  color: #FFFFFF;
+}
+
+/* --- Semak answer sections --- */
+
+.semak-label {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #1B2A2F;
+  margin: 0.6rem 0 0.2rem;
+}
+
+.semak-none {
+  color: #4A5A60;
+  margin: 0.2rem 0;
+}
+
+.semak-footer {
+  color: #4A5A60;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin-top: 0.8rem;
+}
+
+/* --- Small muted text under answers --- */
+
+.disclaimer {
+  color: #4A5A60;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin-top: 0.7rem;
+}
+
+/* --- Tanya conversation --- */
+
+.tanya-q {
+  color: #0B6E6E;
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin: 0.9rem 0 0.3rem;
+}
+
+/* --- Tabs, widgets, footer --- */
+
+[data-testid="stTabs"] button[data-baseweb="tab"],
+[data-testid="stTabs"] [data-testid="stTab"] {
+  font-size: 1.02rem;
+  color: #4A5A60;
+}
+
+[data-testid="stTabs"] button[data-baseweb="tab"][aria-selected="true"],
+[data-testid="stTabs"] [data-testid="stTab"][aria-selected="true"] {
+  color: #0B6E6E;
+  font-weight: 700;
+}
+
+.stApp label {
+  font-size: 1.05rem;
+  color: #1B2A2F;
+}
+
+[data-testid="stFileUploaderDropzone"] {
+  background-color: #FFFFFF;
+  border: 1.5px dashed #D9CFBD;
+  border-radius: 10px;
+}
+
+[data-testid="stExpander"] {
+  background-color: #FFFFFF;
+  border: 1px solid #D9CFBD;
+  border-radius: 10px;
+}
+
+[data-testid="stCodeBlock"] {
+  border: 1px solid #D9CFBD;
+  border-radius: 10px;
+}
+
+.app-footer {
+  text-align: center;
+  color: #4A5A60;
+  font-size: 0.9rem;
+  margin: 2rem 0 0.5rem;
+}

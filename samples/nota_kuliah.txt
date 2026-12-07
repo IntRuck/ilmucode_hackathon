@@ -1,0 +1,24 @@
+NOTA KULIAH: PENGENALAN KEPADA STRUKTUR DATA
+
+Week 10 lecture notes - Introduction to Data Structures (Course: SC1024)
+Lecturer: Dr. Farah Nadia Binti Roslan
+
+1. What is a data structure?
+A data structure is a way of organising and storing data in a computer so that it can be accessed and updated efficiently. Choosing a suitable data structure affects both the readability and the speed of a program.
+
+2. Arrays
+An array stores a fixed number of elements of the same type in one continuous block of memory. Any element can be read directly using its index, so reading takes constant time, O(1). Inserting or deleting an element in the middle, however, requires shifting the remaining elements, which takes O(n) time.
+
+3. Linked lists
+A linked list is built from nodes. Each node holds a value and a reference to the next node. Memory does not need to be continuous. Inserting or deleting at the head takes O(1) time, but reaching an element by position means walking from the head, which takes O(n) time.
+
+4. Stacks
+A stack is a linear structure that follows the Last-In-First-Out (LIFO) principle. The two main operations are push, which adds an element to the top, and pop, which removes the top element. Stacks power undo features, expression evaluation and depth-first search.
+
+5. Queues
+A queue follows the First-In-First-Out (FIFO) principle. Elements join at the rear (enqueue) and leave from the front (dequeue). Queues are used in task scheduling, buffering and breadth-first search.
+
+6. Big-O notation
+Big-O notation describes how the running time of an algorithm grows as the input size grows. The common classes, from fastest to slowest growth, are O(1), O(log n), O(n), O(n log n) and O(n^2). Always consider the worst case when comparing algorithms.
+
+Tutorial 4 must be completed before the Week 11 tutorial class.
