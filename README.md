@@ -53,7 +53,7 @@ streamlit run app.py
 
 ## Architecture
 
-The module layout, request flow, output format per mode and the council decisions are documented in [ARCHITECTURE.md](ARCHITECTURE.md); binding names and signatures are in `specs/INTERFACES.md`.
+The module layout, request flow, output format per mode and the council decisions are documented in [ARCHITECTURE.md](ARCHITECTURE.md); binding names and signatures are in `specs/INTERFACES.md`. Teammates who want to change the app should start with [HANDOFF.md](HANDOFF.md) (setup script, rules, full requirements, workflow).
 
 ## How ILMUcode and Claude were used
 
